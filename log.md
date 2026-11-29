@@ -26,3 +26,9 @@
 ## [2026-11-19] workflow-build | 完成 12 頁教學 HTML 簡報與 Shift-Left 自動檢查腳本
 - 執行 6 節點 4 關卡工作流產出 `workflows/topic-first-5k-guide/` 狀態檔與 12 頁翻頁簡報 `slides/first-5k-guide/index.html`。
 - 依第 1 輪失敗經驗將覆蓋率、字數密度與 CR-01 因果禁令檢查前移至 Gate 2／Gate 3，實作 `scripts/check_slides_workflow.py` 驗證全過。
+
+
+## [2026-11-29] style-agent | 建立阿柴教練統一風格繪圖 Agent（HW12）與圖庫展示頁
+- 經兩輪網頁版 Gemini 討論與初版實測修正，定案「阿柴教練統一風格繪圖小幫手」v2 專案指示（`style-agent/GEM_INSTRUCTIONS.md`）。
+- 切換至 `4 Neon` 思考模型並在同一個技能對話先產出基準角色設定圖（`style-agent/reference/shiba-coach-ref.png`），接續產出教學圖卡、活動海報與橫式簡報封面三件統一風格作品（`style-agent/outputs/`）。
+- 新增純靜態展示頁 `gallery/index.html` 並於首頁導覽列與精選區塊加入入口（維持 `raw/**`、`assets/` 與既有 6 張知識卡片完好不變）。

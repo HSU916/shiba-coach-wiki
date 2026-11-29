@@ -4,6 +4,8 @@
 
 ## 線上預覽與規則
 - 網站首頁：`https://hsu916.github.io/shiba-coach-wiki/`
+- 第十二週統一風格視覺圖庫：`https://hsu916.github.io/shiba-coach-wiki/gallery/`
+- 第十二週 Gem v2 專案指示：[style-agent/GEM_INSTRUCTIONS.md](./style-agent/GEM_INSTRUCTIONS.md)
 - 第十週教學 HTML 簡報（12 頁）：`https://hsu916.github.io/shiba-coach-wiki/slides/first-5k-guide/`
 - 專案規則檔：[AGENTS.md](./AGENTS.md)（v3 精簡版）與 [topic-slides.md](./.agents/workflows/topic-slides.md)
 - Wiki 總目錄（6 篇）：[wiki/index.md](./wiki/index.md)

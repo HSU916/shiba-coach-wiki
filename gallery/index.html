@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿柴教練統一風格視覺圖庫（HW12）｜阿柴教練跑步知識庫</title>
+  <meta name="description" content="以 Google Gemini 技能（Gem）建置阿柴教練統一風格繪圖 Agent，產出角色設定圖、教學圖卡、活動海報與橫式簡報封面。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 20px 0 28px;
+    }
+    .art-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .art-frame {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+    .art-frame img {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .prompt-snippet {
+      background: #F4ECE0;
+      border-left: 3px solid var(--teal);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-paper);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="../index.html">
+        <img src="../assets/shiba-logo.svg" alt="阿柴教練">
+        <span>阿柴教練跑步知識庫</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="../index.html">知識庫首頁</a>
+        <a href="../slides/first-5k-guide/index.html">教學 HTML 簡報 (12頁)</a>
+        <a href="../style-agent/GEM_INSTRUCTIONS.md">Gem 風格設定檔</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="article-head">
+      <span class="pill" style="background: var(--shiba-soft); color: var(--shiba-orange); border-color: var(--shiba-orange);">HW12｜統一風格圖像產生 Agent</span>
+      <h1>阿柴教練系列視覺作品展示</h1>
+      <p style="margin: 0; color: var(--muted);">透過 Google Gemini 技能（Gem）「阿柴教練統一風格繪圖小幫手」，以同一套色票、筆觸與角色不變量規則，先生成角色設定圖定錨，再產出教學圖卡、活動海報與橫式簡報封面三種不同用途的作品。</p>
+      <div class="swatch-row" aria-label="固定色票">
+        <span class="swatch"><span class="swatch-dot" style="background:#FBF8F3;"></span>暖米白點點紙 #FBF8F3</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#1E3A5F;"></span>深海軍藍線條 #1E3A5F</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#D97724;"></span>柴犬暖橘 #D97724</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#2A7B76;"></span>湖水綠配件 #2A7B76</span>
+        <span class="swatch"><span class="swatch-dot" style="background:#F7E6A8;"></span>淡鵝黃高亮 #F7E6A8</span>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>00｜角色設定基準圖（同對話視覺定錨）</h2>
+      <p style="margin-top: 0; color: var(--muted);">在同一個 v2 技能對話的第 0 輪先產出正面站姿與向右慢跑側面全身姿，固定 2.5 頭身比例、湖水綠點點頭帶、白色運動短袖、深藍短褲與橘色跑鞋，讓後續跨版面作品能維持相同長相與線條手感。</p>
+      <div class="art-frame" style="min-height: 220px;">
+        <img src="../style-agent/reference/shiba-coach-ref.png" alt="阿柴教練角色設定圖：正面站姿與側面慢跑">
+      </div>
+      <p class="prompt-snippet" style="margin-top: 12px;"><strong>生成指令：</strong>先幫我畫一張橫式的「阿柴教練角色設定圖」當作這個對話的基準：左邊是正面站姿微笑，右邊是面向右邊慢跑的側面全身姿（臉、胸口、雙手擺動與兩隻鞋尖全部自然朝向右邊，頭和身體方向完全一致、不要轉頭回看），固定 2.5 頭身 Q 版圓潤比例、深海軍藍手繪墨線、湖水綠點點頭帶、白色運動短袖、深藍色短褲與橘色跑鞋，背景用乾淨的暖米白點點紙，整張圖不要放任何文字或標籤。</p>
+    </section>
+
+    <section class="gallery-grid" aria-label="三件統一風格成品">
+      <article class="art-card">
+        <span class="card-cat">作品 1｜直式教學圖卡</span>
+        <h2 style="margin: 0; font-size: 1.15rem;">新手 5K 跑走法入門圖卡</h2>
+        <div class="art-frame">
+          <img src="../style-agent/outputs/01-study-card-run-walk.png" alt="新手 5K 跑走法教學圖卡">
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--muted);">對應 <a href="../pages/run-walk-5k/index.html">零基礎跑走法與 5K 入門心法</a>。採直式長條資訊卡排版，保留三張圓角重點框與右下角阿柴教練比讚示範。</p>
+        <p class="prompt-snippet"><strong>指令摘要：</strong>畫一張直式長方形教學圖卡，標題「新手 5K 跑走法」，副標「跑得慢，才跑得久」，三張重點卡與底部「穩穩起跑最安全」。</p>
+      </article>
+
+      <article class="art-card">
+        <span class="card-cat cat-data">作品 2｜直式活動海報</span>
+        <h2 style="margin: 0; font-size: 1.15rem;">十八尖山週末輕鬆跑海報</h2>
+        <div class="art-frame">
+          <img src="../style-agent/outputs/02-poster-shibajianshan.png" alt="十八尖山輕鬆跑活動海報">
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--muted);">對應 <a href="../pages/hill-pacing/index.html">十八尖山 200m 配速與地形對照</a>。中央放大林蔭緩坡步道場景，阿柴教練延續設定圖的側面慢跑姿態，下方放活動時間與集合資訊。</p>
+        <p class="prompt-snippet"><strong>指令摘要：</strong>畫一張直式修長活動海報，上方「阿柴教練週末揪團」，主標題「十八尖山輕鬆跑」，下方「週六 07:00 ｜ 十八尖山入口集合」。</p>
+      </article>
+
+      <article class="art-card">
+        <span class="card-cat cat-nutrition">作品 3｜橫式投影片封面</span>
+        <h2 style="margin: 0; font-size: 1.15rem;">跑後超商補給指南封面</h2>
+        <div class="art-frame">
+          <img src="../style-agent/outputs/03-cover-cvs-recovery.png" alt="跑後超商補給指南橫式簡報封面">
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--muted);">對應 <a href="../pages/cvs-recovery/index.html">超商運動補給試算與庫存防呆</a>。改採寬螢幕左右分欄構圖，左側留白排版標題與品項標籤，右側阿柴教練拿著豆漿與茶葉蛋。</p>
+        <p class="prompt-snippet"><strong>指令摘要：</strong>畫一張寬螢幕橫式投影片封面，左文右圖，左側「跑後超商補給指南」與三個品項標籤，右側阿柴教練拿豆漿與茶葉蛋。</p>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <h2>風格一致性檢核對照</h2>
+      <table style="width:100%; border-collapse: collapse; font-size: 0.95rem;">
+        <thead>
+          <tr style="background: var(--bg-warm); text-align: left;">
+            <th style="padding: 10px; border: 1px solid var(--line);">固定要素</th>
+            <th style="padding: 10px; border: 1px solid var(--line);">作品 1（教學圖卡）</th>
+            <th style="padding: 10px; border: 1px solid var(--line);">作品 2（活動海報）</th>
+            <th style="padding: 10px; border: 1px solid var(--line);">作品 3（簡報封面）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 10px; border: 1px solid var(--line); font-weight: 700;">底紙與色彩</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">暖米白點點紙、深藍字、淡黃卡面</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">暖米白點點紙、湖水綠標籤與深藍底條</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">暖米白點點紙、湖水綠膠囊與深藍標題</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid var(--line); font-weight: 700;">角色與配件</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">2.5 頭身正面站姿比讚、湖水綠點點頭帶</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">2.5 頭身側面慢跑、湖水綠點點頭帶</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">2.5 頭身正面微笑持物、湖水綠點點頭帶</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid var(--line); font-weight: 700;">版面方向</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">直式資訊卡（上標題、中三點、下提醒）</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">直式海報（上標題、中場景、下集合條）</td>
+            <td style="padding: 10px; border: 1px solid var(--line);">寬螢幕橫式（左文字留白、右主角插畫）</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn" href="../style-agent/GEM_INSTRUCTIONS.md" style="text-decoration: none;">檢視完整 Gem v2 指示</a>
+        <a class="btn secondary" href="../index.html" style="text-decoration: none;">← 回到知識庫首頁</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>清大 115232501 許家豪｜生成式 AI 課程 HW12 統一風格圖像產生 Agent</span>
+    <span>由 Gemini 技能「阿柴教練統一風格繪圖小幫手」產出</span>
+  </footer>
+</body>
+</html>
