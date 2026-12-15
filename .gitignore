@@ -3,3 +3,6 @@ Thumbs.db
 _scratch/
 *.tmp
 *.bak
+
+__pycache__/
+*.pyc
